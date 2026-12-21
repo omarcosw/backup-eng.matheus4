@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "3dfd3405-82b4-44ed-9975-6610256ade37",
+    "versionId": "e964c458-147e-4054-9c33-3563392bd8f6",
     "workflowId": "FdClnkl6vJ4E4zv7",
     "nodes": [
       {
@@ -1200,6 +1200,31 @@
             "name": "Supabase - Sorveteiro Raiz"
           }
         }
+      },
+      {
+        "parameters": {
+          "model": {
+            "__rl": true,
+            "value": "claude-haiku-5-5",
+            "mode": "list",
+            "cachedResultName": "Claude Haiku 5.5"
+          },
+          "options": {}
+        },
+        "id": "be10f0f4-37c0-4d3b-bb1d-0fad92e8a52a",
+        "name": "Claude - IA Suporte",
+        "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+        "typeVersion": 1.6,
+        "position": [
+          -96,
+          1856
+        ],
+        "credentials": {
+          "anthropicApi": {
+            "id": "yqOuchU9OiswsW9z",
+            "name": "Claude - IA Suporte"
+          }
+        }
       }
     ],
     "connections": {
@@ -1513,13 +1538,7 @@
       },
       "IA - SUPORTE": {
         "ai_languageModel": [
-          [
-            {
-              "node": "SUPORTE",
-              "type": "ai_languageModel",
-              "index": 0
-            }
-          ]
+          []
         ]
       },
       "Reranker": {
@@ -1616,17 +1635,28 @@
             }
           ]
         ]
+      },
+      "Claude - IA Suporte": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "SUPORTE",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "nodeGroups": [],
-    "authors": "system migration",
-    "name": null,
-    "description": null,
-    "autosaved": false,
-    "createdAt": "2026-09-15T19:55:52.517Z",
-    "updatedAt": "2026-09-15T19:55:52.517Z"
+    "authors": "Sorveteiro Raiz",
+    "name": "Troca gpt-4.1-mini por Claude Haiku 5.5",
+    "description": "Agente SUPORTE passa a usar o no Claude - IA Suporte (credencial Claude - IA Suporte). No antigo IA - SUPORTE (gpt-4.1-mini) mantido no canvas, so desconectado. Para voltar: religar IA - SUPORTE no Chat Model do agente. Backup JSON salvo em 21/12/2026.",
+    "autosaved": true,
+    "createdAt": "2026-12-21T16:32:36.377Z",
+    "updatedAt": "2026-12-21T16:33:01.189Z"
   },
-  "activeVersionId": "3dfd3405-82b4-44ed-9975-6610256ade37",
+  "activeVersionId": "e964c458-147e-4054-9c33-3563392bd8f6",
   "connections": {
     "webhook": {
       "main": [
@@ -1938,13 +1968,7 @@
     },
     "IA - SUPORTE": {
       "ai_languageModel": [
-        [
-          {
-            "node": "SUPORTE",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "Reranker": {
@@ -2037,6 +2061,17 @@
           {
             "node": "If2",
             "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude - IA Suporte": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "SUPORTE",
+            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -3248,6 +3283,31 @@
           "name": "Supabase - Sorveteiro Raiz"
         }
       }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-5-5",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 5.5"
+        },
+        "options": {}
+      },
+      "id": "be10f0f4-37c0-4d3b-bb1d-0fad92e8a52a",
+      "name": "Claude - IA Suporte",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        -96,
+        1856
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "yqOuchU9OiswsW9z",
+          "name": "Claude - IA Suporte"
+        }
+      }
     }
   ],
   "pinData": {
@@ -3427,6 +3487,6 @@
     }
   ],
   "triggerCount": 1,
-  "updatedAt": "2026-11-26T23:35:02.666Z",
-  "versionId": "3dfd3405-82b4-44ed-9975-6610256ade37"
+  "updatedAt": "2026-12-21T16:32:36.372Z",
+  "versionId": "e964c458-147e-4054-9c33-3563392bd8f6"
 }
