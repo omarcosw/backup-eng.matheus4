@@ -1,0 +1,240 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Manual": {
+      "main": [
+        [
+          {
+            "node": "Planilha - Profissão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planilha - Profissão": {
+      "main": [
+        [
+          {
+            "node": "Planilha - Black",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planilha - Black": {
+      "main": [
+        [
+          {
+            "node": "Planilha - Pagantes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planilha - Pagantes": {
+      "main": [
+        [
+          {
+            "node": "Teste da trava",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-23T21:20:51.617Z",
+  "id": "osejiPH2DNpKTr3U",
+  "isArchived": false,
+  "meta": null,
+  "name": "[TESTE] Leitura planilha IA suporte",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "df28c5dc-d421-4a7b-8417-1c81c337cf79",
+      "name": "Manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1sO1wew-1V4rqL05M1Uj-tz8lNMCPvbiSVJi3YIQqmxE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "104"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRange",
+              "headerRow": 2,
+              "firstDataRow": 3
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "FORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "id": "3281d105-3e10-4c33-8aba-a8e5151b3895",
+      "name": "Planilha - Profissão",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "qWOnFTQdISGafggV",
+          "name": "Google - Lucas (conta de servico)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1sO1wew-1V4rqL05M1Uj-tz8lNMCPvbiSVJi3YIQqmxE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "105"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRange",
+              "headerRow": 2,
+              "firstDataRow": 3
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "FORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "id": "4fc9884d-f59b-4ded-a477-9aba1badde42",
+      "name": "Planilha - Black",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "qWOnFTQdISGafggV",
+          "name": "Google - Lucas (conta de servico)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1sO1wew-1V4rqL05M1Uj-tz8lNMCPvbiSVJi3YIQqmxE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "101"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRange",
+              "headerRow": 2,
+              "firstDataRow": 3
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "FORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "id": "b97ca4b4-c25c-4058-b22f-0d72eb47db2d",
+      "name": "Planilha - Pagantes",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "qWOnFTQdISGafggV",
+          "name": "Google - Lucas (conta de servico)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const EXCECOES = [\"5513974135602\"];\nconst chave = (tel) => { let t = String(tel || '').replace(/\\D/g, ''); if (!t) return ''; if (!t.startsWith('55') && (t.length === 10 || t.length === 11)) t = '55' + t; return t.slice(2, 4) + t.slice(-8); };\nconst data = (s) => { const m = String(s || '').match(/(\\d{2})\\/(\\d{2})\\/(\\d{4})/); return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null; };\nconst hoje = new Date(); hoje.setHours(0, 0, 0, 0);\nconst fontes = [\n  { aba: 'Profissão', node: 'Planilha - Profissão', fim: 'Fim da IA gratuita', sit: 'Situação de pagamento' },\n  { aba: 'Black', node: 'Planilha - Black', fim: 'Fim da IA gratuita', sit: 'Situação de pagamento' },\n  { aba: 'Pagantes', node: 'Planilha - Pagantes', fim: 'Fim do acesso ao Profissão', sit: 'Situação de pagamento do Profissão', acesso: 'Acesso ao Profissão' },\n];\nfunction verifica(telefone) {\n  const minha = chave(telefone);\n  let linhasLidas = 0, liberado = false, motivo = 'não está na planilha', encontrado = null;\n  for (const f of fontes) {\n    let itens = []; try { itens = $(f.node).all(); } catch (e) { itens = []; }\n    for (const it of itens) {\n      const j = it.json || {}; const t = chave(j['Telefone']); if (!t) continue; linhasLidas++;\n      if (liberado || t !== minha) continue;\n      const fim = data(j[f.fim]); const emDia = String(j[f.sit] || '').trim().toLowerCase() === 'em dia';\n      const ativo = f.acesso ? String(j[f.acesso] || '').trim().toLowerCase() === 'ativo' : true;\n      const dentroDoPrazo = !!fim && fim >= hoje;\n      encontrado = { aba: f.aba, nome: j['Nome'], situacao: j[f.sit], fim: j[f.fim] };\n      if (emDia && ativo && dentroDoPrazo) { liberado = true; motivo = 'liberado pela aba ' + f.aba; }\n      else motivo = !emDia ? 'situação: ' + j[f.sit] : (!dentroDoPrazo ? 'acesso vencido em ' + j[f.fim] : 'acesso ao Profissão não está ativo');\n    }\n  }\n  if (!liberado && EXCECOES.some((n) => chave(n) === minha)) { liberado = true; motivo = 'exceção (equipe/teste)'; }\n  if (!liberado && linhasLidas === 0) { liberado = true; motivo = 'planilha indisponível'; }\n  return { liberado, motivo, nome: encontrado && encontrado.nome, linhasLidas };\n}\nconst casos = { 'Diana (Profissão, em dia)':'+55 (73) 99124-8221', 'Diana sem o 9':'557391248221', 'Mateus (negativado)':'5563992322948', 'Francisco (vencido)':'5561983784512', 'Odacy (reembolsado)':'5566996947691', 'Adriano (Black, em dia)':'5516992065544', 'Lourdes (Black, boleto atrasado)':'5524999578879', 'Victor (pagante)':'5555996487318', 'Numero aleatorio':'5511900001111', 'Lucas (excecao)': EXCECOES[0] };\nreturn Object.entries(casos).map(([k,v]) => ({ json: { caso: k, ...verifica(v) } }));"
+      },
+      "id": "04cce922-afcb-438b-af12-a7c8762cf2f9",
+      "name": "Teste da trava",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "osejiPH2DNpKTr3U",
+      "projectId": "MnGFQuvoDMTHLtMd",
+      "createdAt": "2026-12-23T21:20:51.617Z",
+      "updatedAt": "2026-12-23T21:20:51.617Z"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-23T21:31:46.897Z",
+  "versionId": "d51cfa38-57b8-4439-b367-a6b5913f4389"
+}
