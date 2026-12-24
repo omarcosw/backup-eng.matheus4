@@ -1,7 +1,7 @@
 {
   "active": true,
   "activeVersion": {
-    "versionId": "e964c458-147e-4054-9c33-3563392bd8f6",
+    "versionId": "452e4566-4e3e-4356-97dd-1d8119e980cb",
     "workflowId": "FdClnkl6vJ4E4zv7",
     "nodes": [
       {
@@ -1225,6 +1225,194 @@
             "name": "Claude - IA Suporte"
           }
         }
+      },
+      {
+        "parameters": {
+          "authentication": "serviceAccount",
+          "documentId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "1sO1wew-1V4rqL05M1Uj-tz8lNMCPvbiSVJi3YIQqmxE"
+          },
+          "sheetName": {
+            "__rl": true,
+            "mode": "id",
+            "value": "104"
+          },
+          "options": {
+            "dataLocationOnSheet": {
+              "values": {
+                "rangeDefinition": "specifyRange",
+                "headerRow": 2,
+                "firstDataRow": 3
+              }
+            },
+            "outputFormatting": {
+              "values": {
+                "general": "FORMATTED_VALUE",
+                "date": "FORMATTED_STRING"
+              }
+            }
+          }
+        },
+        "id": "62b3cd0f-ef2c-4539-b787-5641aea456af",
+        "name": "Planilha - Profissão",
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          -224,
+          1276
+        ],
+        "executeOnce": true,
+        "alwaysOutputData": true,
+        "credentials": {
+          "googleApi": {
+            "id": "qWOnFTQdISGafggV",
+            "name": "Google - Lucas (conta de servico)"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "authentication": "serviceAccount",
+          "documentId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "1sO1wew-1V4rqL05M1Uj-tz8lNMCPvbiSVJi3YIQqmxE"
+          },
+          "sheetName": {
+            "__rl": true,
+            "mode": "id",
+            "value": "105"
+          },
+          "options": {
+            "dataLocationOnSheet": {
+              "values": {
+                "rangeDefinition": "specifyRange",
+                "headerRow": 2,
+                "firstDataRow": 3
+              }
+            },
+            "outputFormatting": {
+              "values": {
+                "general": "FORMATTED_VALUE",
+                "date": "FORMATTED_STRING"
+              }
+            }
+          }
+        },
+        "id": "af5034de-435e-440d-a00c-386fe945c137",
+        "name": "Planilha - Black",
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          -24,
+          1276
+        ],
+        "executeOnce": true,
+        "alwaysOutputData": true,
+        "credentials": {
+          "googleApi": {
+            "id": "qWOnFTQdISGafggV",
+            "name": "Google - Lucas (conta de servico)"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "authentication": "serviceAccount",
+          "documentId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "1sO1wew-1V4rqL05M1Uj-tz8lNMCPvbiSVJi3YIQqmxE"
+          },
+          "sheetName": {
+            "__rl": true,
+            "mode": "id",
+            "value": "101"
+          },
+          "options": {
+            "dataLocationOnSheet": {
+              "values": {
+                "rangeDefinition": "specifyRange",
+                "headerRow": 2,
+                "firstDataRow": 3
+              }
+            },
+            "outputFormatting": {
+              "values": {
+                "general": "FORMATTED_VALUE",
+                "date": "FORMATTED_STRING"
+              }
+            }
+          }
+        },
+        "id": "121d89f6-5f9b-4e43-b0b8-1d1881a7b7e8",
+        "name": "Planilha - Pagantes",
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          176,
+          1276
+        ],
+        "executeOnce": true,
+        "alwaysOutputData": true,
+        "credentials": {
+          "googleApi": {
+            "id": "qWOnFTQdISGafggV",
+            "name": "Google - Lucas (conta de servico)"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Trava da IA de suporte: libera so quem esta na planilha ALUNOS - IA GRATUITA,\n// com situacao \"Em dia\" e dentro do prazo. Regras combinadas com a Bruna (21 a 23/12/2026).\n// Se a planilha nao puder ser lida, libera todo mundo (para nao bloquear aluno por erro).\nconst EXCECOES = [\"5513974135602\",\"5511984151865\",\"5512981443543\",\"5512983070037\",\"5512981143224\"]; // Lucas (SK) e numeros de teste do suporte\n\nconst chave = (tel) => {\n  let t = String(tel || '').replace(/\\D/g, '');\n  if (!t) return '';\n  if (!t.startsWith('55') && (t.length === 10 || t.length === 11)) t = '55' + t;\n  return t.slice(2, 4) + t.slice(-8); // DDD + ultimos 8 digitos (WhatsApp as vezes vem sem o 9)\n};\nconst data = (s) => {\n  const m = String(s || '').match(/(\\d{2})\\/(\\d{2})\\/(\\d{4})/);\n  return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null;\n};\nconst hoje = new Date(); hoje.setHours(0, 0, 0, 0);\n\nconst telefone = $('camposIniciais1').first().json.telefone;\nconst minha = chave(telefone);\n\nconst fontes = [\n  { aba: 'Profissão', node: 'Planilha - Profissão', fim: 'Fim da IA gratuita', sit: 'Situação de pagamento' },\n  { aba: 'Black', node: 'Planilha - Black', fim: 'Fim da IA gratuita', sit: 'Situação de pagamento' },\n  { aba: 'Pagantes', node: 'Planilha - Pagantes', fim: 'Fim do acesso ao Profissão', sit: 'Situação de pagamento do Profissão', acesso: 'Acesso ao Profissão' },\n];\n\nlet linhasLidas = 0, liberado = false, motivo = 'não está na planilha', encontrado = null;\nfor (const f of fontes) {\n  let itens = [];\n  try { itens = $(f.node).all(); } catch (e) { itens = []; }\n  for (const it of itens) {\n    const j = it.json || {};\n    const t = chave(j['Telefone']);\n    if (!t) continue;\n    linhasLidas++;\n    if (liberado || t !== minha) continue;\n    const fim = data(j[f.fim]);\n    const emDia = String(j[f.sit] || '').trim().toLowerCase() === 'em dia';\n    const ativo = f.acesso ? String(j[f.acesso] || '').trim().toLowerCase() === 'ativo' : true;\n    const dentroDoPrazo = !!fim && fim >= hoje;\n    encontrado = { aba: f.aba, nome: j['Nome'], situacao: j[f.sit], fim: j[f.fim] };\n    if (emDia && ativo && dentroDoPrazo) { liberado = true; motivo = 'liberado pela aba ' + f.aba; }\n    else motivo = !emDia ? 'situação: ' + j[f.sit] : (!dentroDoPrazo ? 'acesso vencido em ' + j[f.fim] : 'acesso ao Profissão não está ativo');\n  }\n}\nif (!liberado && EXCECOES.some((n) => chave(n) === minha)) { liberado = true; motivo = 'exceção (equipe/teste)'; }\nif (!liberado && linhasLidas === 0) { liberado = true; motivo = 'planilha indisponível: liberado para não bloquear por erro'; }\n\nreturn [{ json: { ...$('messagess').first().json, liberado, motivo, encontrado, telefone_checado: telefone } }];"
+        },
+        "id": "47abca01-af8d-4dc3-af4e-50142b6e06e2",
+        "name": "Verifica acesso",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          376,
+          1276
+        ]
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "18cce68f-d624-4048-8fd3-c66f7ea51814",
+                "leftValue": "={{ $json.liberado }}",
+                "rightValue": true,
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "id": "f8691cb7-bf7b-4bd9-b973-4d064bc3aabb",
+        "name": "Tem acesso?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          576,
+          1276
+        ]
       }
     ],
     "connections": {
@@ -1367,7 +1555,7 @@
         "main": [
           [
             {
-              "node": "SUPORTE",
+              "node": "Planilha - Profissão",
               "type": "main",
               "index": 0
             }
@@ -1646,17 +1834,79 @@
             }
           ]
         ]
+      },
+      "Planilha - Profissão": {
+        "main": [
+          [
+            {
+              "node": "Planilha - Black",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Planilha - Black": {
+        "main": [
+          [
+            {
+              "node": "Planilha - Pagantes",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Planilha - Pagantes": {
+        "main": [
+          [
+            {
+              "node": "Verifica acesso",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Verifica acesso": {
+        "main": [
+          [
+            {
+              "node": "Tem acesso?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Tem acesso?": {
+        "main": [
+          [
+            {
+              "node": "SUPORTE",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Cliente não existe",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "nodeGroups": [],
     "authors": "Sorveteiro Raiz",
-    "name": "Troca gpt-4.1-mini por Claude Haiku 5.5",
-    "description": "Agente SUPORTE passa a usar o no Claude - IA Suporte (credencial Claude - IA Suporte). No antigo IA - SUPORTE (gpt-4.1-mini) mantido no canvas, so desconectado. Para voltar: religar IA - SUPORTE no Chat Model do agente. Backup JSON salvo em 21/12/2026.",
+    "name": "Trava pela planilha ALUNOS - IA GRATUITA",
+    "description": "Antes do agente: le as abas Profissao, Black e Pagantes (credencial Google - Lucas, conta de servico) e o no Verifica acesso libera quem esta Em dia e dentro do prazo (DDD + ultimos 8 digitos). Bloqueado recebe a mensagem da Ana (Cliente nao existe). Excecoes: Lucas e os 4 numeros de teste. Se a planilha falhar, libera. Para voltar: ligar messagess direto no SUPORTE ou republicar a versao anterior. Backup JSON de 23/12/2026.",
     "autosaved": true,
-    "createdAt": "2026-12-21T16:32:36.377Z",
-    "updatedAt": "2026-12-21T16:33:01.189Z"
+    "createdAt": "2026-12-23T21:32:37.628Z",
+    "updatedAt": "2026-12-23T21:33:05.232Z"
   },
-  "activeVersionId": "e964c458-147e-4054-9c33-3563392bd8f6",
+  "activeVersionId": "452e4566-4e3e-4356-97dd-1d8119e980cb",
   "connections": {
     "webhook": {
       "main": [
@@ -1797,7 +2047,7 @@
       "main": [
         [
           {
-            "node": "SUPORTE",
+            "node": "Planilha - Profissão",
             "type": "main",
             "index": 0
           }
@@ -2072,6 +2322,68 @@
           {
             "node": "SUPORTE",
             "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planilha - Profissão": {
+      "main": [
+        [
+          {
+            "node": "Planilha - Black",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planilha - Black": {
+      "main": [
+        [
+          {
+            "node": "Planilha - Pagantes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planilha - Pagantes": {
+      "main": [
+        [
+          {
+            "node": "Verifica acesso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica acesso": {
+      "main": [
+        [
+          {
+            "node": "Tem acesso?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem acesso?": {
+      "main": [
+        [
+          {
+            "node": "SUPORTE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cliente não existe",
+            "type": "main",
             "index": 0
           }
         ]
@@ -3308,6 +3620,194 @@
           "name": "Claude - IA Suporte"
         }
       }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1sO1wew-1V4rqL05M1Uj-tz8lNMCPvbiSVJi3YIQqmxE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "104"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRange",
+              "headerRow": 2,
+              "firstDataRow": 3
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "FORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "id": "62b3cd0f-ef2c-4539-b787-5641aea456af",
+      "name": "Planilha - Profissão",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -224,
+        1276
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "qWOnFTQdISGafggV",
+          "name": "Google - Lucas (conta de servico)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1sO1wew-1V4rqL05M1Uj-tz8lNMCPvbiSVJi3YIQqmxE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "105"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRange",
+              "headerRow": 2,
+              "firstDataRow": 3
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "FORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "id": "af5034de-435e-440d-a00c-386fe945c137",
+      "name": "Planilha - Black",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -24,
+        1276
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "qWOnFTQdISGafggV",
+          "name": "Google - Lucas (conta de servico)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1sO1wew-1V4rqL05M1Uj-tz8lNMCPvbiSVJi3YIQqmxE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "101"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRange",
+              "headerRow": 2,
+              "firstDataRow": 3
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "FORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "id": "121d89f6-5f9b-4e43-b0b8-1d1881a7b7e8",
+      "name": "Planilha - Pagantes",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        1276
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "qWOnFTQdISGafggV",
+          "name": "Google - Lucas (conta de servico)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Trava da IA de suporte: libera so quem esta na planilha ALUNOS - IA GRATUITA,\n// com situacao \"Em dia\" e dentro do prazo. Regras combinadas com a Bruna (21 a 23/12/2026).\n// Se a planilha nao puder ser lida, libera todo mundo (para nao bloquear aluno por erro).\nconst EXCECOES = [\"5513974135602\",\"5511984151865\",\"5512981443543\",\"5512983070037\",\"5512981143224\"]; // Lucas (SK) e numeros de teste do suporte\n\nconst chave = (tel) => {\n  let t = String(tel || '').replace(/\\D/g, '');\n  if (!t) return '';\n  if (!t.startsWith('55') && (t.length === 10 || t.length === 11)) t = '55' + t;\n  return t.slice(2, 4) + t.slice(-8); // DDD + ultimos 8 digitos (WhatsApp as vezes vem sem o 9)\n};\nconst data = (s) => {\n  const m = String(s || '').match(/(\\d{2})\\/(\\d{2})\\/(\\d{4})/);\n  return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null;\n};\nconst hoje = new Date(); hoje.setHours(0, 0, 0, 0);\n\nconst telefone = $('camposIniciais1').first().json.telefone;\nconst minha = chave(telefone);\n\nconst fontes = [\n  { aba: 'Profissão', node: 'Planilha - Profissão', fim: 'Fim da IA gratuita', sit: 'Situação de pagamento' },\n  { aba: 'Black', node: 'Planilha - Black', fim: 'Fim da IA gratuita', sit: 'Situação de pagamento' },\n  { aba: 'Pagantes', node: 'Planilha - Pagantes', fim: 'Fim do acesso ao Profissão', sit: 'Situação de pagamento do Profissão', acesso: 'Acesso ao Profissão' },\n];\n\nlet linhasLidas = 0, liberado = false, motivo = 'não está na planilha', encontrado = null;\nfor (const f of fontes) {\n  let itens = [];\n  try { itens = $(f.node).all(); } catch (e) { itens = []; }\n  for (const it of itens) {\n    const j = it.json || {};\n    const t = chave(j['Telefone']);\n    if (!t) continue;\n    linhasLidas++;\n    if (liberado || t !== minha) continue;\n    const fim = data(j[f.fim]);\n    const emDia = String(j[f.sit] || '').trim().toLowerCase() === 'em dia';\n    const ativo = f.acesso ? String(j[f.acesso] || '').trim().toLowerCase() === 'ativo' : true;\n    const dentroDoPrazo = !!fim && fim >= hoje;\n    encontrado = { aba: f.aba, nome: j['Nome'], situacao: j[f.sit], fim: j[f.fim] };\n    if (emDia && ativo && dentroDoPrazo) { liberado = true; motivo = 'liberado pela aba ' + f.aba; }\n    else motivo = !emDia ? 'situação: ' + j[f.sit] : (!dentroDoPrazo ? 'acesso vencido em ' + j[f.fim] : 'acesso ao Profissão não está ativo');\n  }\n}\nif (!liberado && EXCECOES.some((n) => chave(n) === minha)) { liberado = true; motivo = 'exceção (equipe/teste)'; }\nif (!liberado && linhasLidas === 0) { liberado = true; motivo = 'planilha indisponível: liberado para não bloquear por erro'; }\n\nreturn [{ json: { ...$('messagess').first().json, liberado, motivo, encontrado, telefone_checado: telefone } }];"
+      },
+      "id": "47abca01-af8d-4dc3-af4e-50142b6e06e2",
+      "name": "Verifica acesso",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        376,
+        1276
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "18cce68f-d624-4048-8fd3-c66f7ea51814",
+              "leftValue": "={{ $json.liberado }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f8691cb7-bf7b-4bd9-b973-4d064bc3aabb",
+      "name": "Tem acesso?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        1276
+      ]
     }
   ],
   "pinData": {
@@ -3487,6 +3987,6 @@
     }
   ],
   "triggerCount": 1,
-  "updatedAt": "2026-12-21T16:32:36.372Z",
-  "versionId": "e964c458-147e-4054-9c33-3563392bd8f6"
+  "updatedAt": "2026-12-23T21:32:37.623Z",
+  "versionId": "452e4566-4e3e-4356-97dd-1d8119e980cb"
 }
